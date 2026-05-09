@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organization Admin | FeatureFlag</title>
+    <link rel="stylesheet" href="../shared.css">
+</head>
+<body>
+    <div id="auth-view" class="container">
+        <h1 id="auth-title">Admin Login</h1>
+        
+        <div id="signup-fields" class="hidden">
+            <div class="form-group">
+                <label>Organization</label>
+                <select id="org-select">
+                    <!-- Orgs will be injected here -->
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="username" placeholder="john_doe">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="••••••••">
+        </div>
+        
+        <button id="auth-btn" onclick="handleAuth()">Login</button>
+        <button class="secondary" id="toggle-auth" onclick="toggleAuthMode()">Need an account? Signup</button>
+        
+        <p id="auth-error" class="badge-danger hidden" style="margin-top: 1rem; padding: 0.5rem; text-align: center; border-radius: 0.5rem;"></p>
+    </div>
+
+    <div id="dashboard-view" class="dashboard-container hidden">
+        <div class="flex-between" style="margin-bottom: 2rem;">
+            <div>
+                <h1 style="margin-bottom: 0;">Feature Flags</h1>
+                <p id="org-name-display" style="color: var(--text-muted);"></p>
+            </div>
+            <button onclick="logout()" style="width: auto;">Logout</button>
+        </div>
+
+        <div class="card" style="margin-bottom: 2rem; display: block;">
+            <h3 style="margin-bottom: 1rem;">Create New Flag</h3>
+            <div style="display: flex; gap: 1rem;">
+                <div class="form-group" style="flex: 1; margin-bottom: 0;">
+                    <input type="text" id="flag-key" placeholder="feature_new_ui">
+                </div>
+                <div class="form-group" style="flex: 2; margin-bottom: 0;">
+                    <input type="text" id="flag-desc" placeholder="Enables the new dashboard layout">
+                </div>
+                <button onclick="createFlag()" style="width: auto;">Create</button>
+            </div>
+        </div>
+
+        <div id="flag-list">
+            <!-- Flags will be injected here -->
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
