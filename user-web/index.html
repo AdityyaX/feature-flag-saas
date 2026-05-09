@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Feature | FeatureFlag</title>
+    <link rel="stylesheet" href="../shared.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Check Feature Status</h1>
+        
+        <div class="form-group">
+            <label>Organization</label>
+            <select id="org-select">
+                <option value="">Select your organization</option>
+                <!-- Orgs will be injected here -->
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Feature Key</label>
+            <input type="text" id="feature-key" placeholder="e.g. beta_feature">
+        </div>
+
+        <button onclick="checkFeature()">Check Status</button>
+
+        <div id="result" class="hidden" style="margin-top: 1.5rem; padding: 1rem; border-radius: 1rem; text-align: center; font-weight: 600;">
+            <!-- Result will be shown here -->
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
